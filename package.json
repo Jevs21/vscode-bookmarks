@@ -1,0 +1,89 @@
+{
+  "name": "vscode-bookmarks",
+  "displayName": "Browser Bookmarks",
+  "description": "Import a browser bookmarks export and open bookmarks in VS Code's integrated browser.",
+  "version": "0.1.0",
+  "publisher": "jevs21",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Jevs21/vscode-bookmarks.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other"],
+  "main": "./src/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "browserBookmarks.import",
+        "title": "Import Bookmarks File…",
+        "category": "Bookmarks",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "browserBookmarks.reimport",
+        "title": "Re-import Bookmarks File",
+        "category": "Bookmarks",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "browserBookmarks.open",
+        "title": "Open Bookmark",
+        "category": "Bookmarks"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "browserBookmarks",
+          "title": "Bookmarks",
+          "icon": "media/bookmark.svg"
+        }
+      ]
+    },
+    "views": {
+      "browserBookmarks": [
+        {
+          "id": "browserBookmarks.tree",
+          "name": "Bookmarks"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "browserBookmarks.tree",
+        "contents": "No bookmarks yet. Import a bookmarks file exported from your browser (Netscape HTML format).\n[Import Bookmarks File](command:browserBookmarks.import)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "browserBookmarks.import",
+          "when": "view == browserBookmarks.tree",
+          "group": "navigation@1"
+        },
+        {
+          "command": "browserBookmarks.reimport",
+          "when": "view == browserBookmarks.tree",
+          "group": "navigation@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "browserBookmarks.open",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test",
+    "package": "mkdir -p dist && vsce package --out dist/"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.0.0"
+  }
+}
