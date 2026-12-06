@@ -2,7 +2,7 @@
   "name": "vscode-bookmarks",
   "displayName": "Browser Bookmarks",
   "description": "Import a browser bookmarks export and open bookmarks in VS Code's integrated browser.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "jevs21",
   "license": "MIT",
   "repository": {
@@ -17,6 +17,12 @@
   "activationEvents": [],
   "contributes": {
     "commands": [
+      {
+        "command": "browserBookmarks.search",
+        "title": "Open Bookmark…",
+        "category": "Bookmarks",
+        "icon": "$(search)"
+      },
       {
         "command": "browserBookmarks.import",
         "title": "Import Bookmarks File…",
@@ -60,6 +66,11 @@
     ],
     "menus": {
       "view/title": [
+        {
+          "command": "browserBookmarks.search",
+          "when": "view == browserBookmarks.tree",
+          "group": "navigation@0"
+        },
         {
           "command": "browserBookmarks.import",
           "when": "view == browserBookmarks.tree",

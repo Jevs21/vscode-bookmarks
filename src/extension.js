@@ -1,7 +1,7 @@
 'use strict';
 
 const vscode = require('vscode');
-const { parseBookmarks, countBookmarks } = require('./parse');
+const { parseBookmarks, countBookmarks, flattenBookmarks } = require('./parse');
 
 const TREE_KEY = 'browserBookmarks.tree';
 const SOURCE_KEY = 'browserBookmarks.sourcePath';
@@ -21,6 +21,7 @@ function activate(context) {
     vscode.commands.registerCommand('browserBookmarks.import', () => importFile(context, provider)),
     vscode.commands.registerCommand('browserBookmarks.reimport', () => reimportFile(context, provider)),
     vscode.commands.registerCommand('browserBookmarks.open', openBookmark),
+    vscode.commands.registerCommand('browserBookmarks.search', () => searchBookmarks(context, provider)),
   );
 }
 
@@ -81,6 +82,40 @@ async function loadFrom(context, provider, uri) {
   await context.globalState.update(SOURCE_KEY, uri.fsPath);
   provider.refresh();
   vscode.window.showInformationMessage(`Imported ${count} bookmarks from ${uri.fsPath}.`);
+}
+
+/**
+ * Fuzzy-searches every bookmark by title, folder path and URL, and opens the
+ * one picked.
+ * @param {vscode.ExtensionContext} context
+ * @param {BookmarksProvider} provider
+ */
+async function searchBookmarks(context, provider) {
+  const bookmarks = flattenBookmarks(context.globalState.get(TREE_KEY, []));
+  if (bookmarks.length === 0) {
+    const choice = await vscode.window.showInformationMessage(
+      'No bookmarks imported yet.',
+      'Import Bookmarks File',
+    );
+    if (choice) await importFile(context, provider);
+    return;
+  }
+
+  const picked = await vscode.window.showQuickPick(
+    bookmarks.map((bookmark) => ({
+      label: `$(globe) ${bookmark.title}`,
+      description: bookmark.path.join(' / '),
+      detail: bookmark.url,
+      url: bookmark.url,
+    })),
+    {
+      title: 'Open Bookmark',
+      placeHolder: 'Search bookmarks by title, folder or URL',
+      matchOnDescription: true,
+      matchOnDetail: true,
+    },
+  );
+  if (picked) await openBookmark(picked.url);
 }
 
 /** @param {string} url */

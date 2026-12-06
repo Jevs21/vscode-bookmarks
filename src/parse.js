@@ -112,4 +112,19 @@ function countBookmarks(nodes) {
   );
 }
 
-module.exports = { parseBookmarks, countBookmarks };
+/**
+ * Lists every bookmark in tree order, each with the titles of the folders it
+ * sits in.
+ * @param {Node[]} nodes
+ * @param {string[]} [path]
+ * @returns {{ title: string, url: string, path: string[] }[]}
+ */
+function flattenBookmarks(nodes, path = []) {
+  return nodes.flatMap((node) =>
+    node.type === 'bookmark'
+      ? [{ title: node.title, url: node.url, path }]
+      : flattenBookmarks(node.children, [...path, node.title]),
+  );
+}
+
+module.exports = { parseBookmarks, countBookmarks, flattenBookmarks };

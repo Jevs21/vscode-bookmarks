@@ -10,6 +10,9 @@ to open it in VS Code's integrated browser.
 2. Open the **Bookmarks** view in the activity bar and click
    **Import Bookmarks File**.
 3. Click a bookmark to open it. Folders show up as a tree.
+4. To search instead, run **Bookmarks: Open Bookmark…** from the command
+   palette, or click the search icon in the view. It matches titles, folder
+   names and URLs.
 
 The import is copied into VS Code's global storage, so it's available in every
 window. After you re-export to the same file, click the refresh button

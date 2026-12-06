@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { parseBookmarks, countBookmarks } = require('../src/parse');
+const { parseBookmarks, countBookmarks, flattenBookmarks } = require('../src/parse');
 
 const CHROME_EXPORT = `<!DOCTYPE NETSCAPE-Bookmark-file-1>
 <!-- This is an automatically generated file.
@@ -54,4 +54,12 @@ test('counts bookmarks across nested folders', () => {
 
 test('returns nothing for a file that is not a bookmarks export', () => {
   assert.deepEqual(parseBookmarks('<html><body>hello</body></html>'), []);
+});
+
+test('flattens bookmarks with the folder path each sits in', () => {
+  assert.deepEqual(flattenBookmarks(parseBookmarks(CHROME_EXPORT)), [
+    { title: 'GitHub', url: 'https://github.com/', path: ['Bookmarks bar'] },
+    { title: "Q&A <docs> 'x'", url: 'https://example.com/?a=1&b=2', path: ['Bookmarks bar', 'Work & Stuff'] },
+    { title: 'Loose', url: 'https://loose.example/', path: [] },
+  ]);
 });
